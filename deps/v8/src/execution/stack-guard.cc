@@ -97,7 +97,7 @@ uintptr_t WithinStack(uintptr_t limit) {
   uintptr_t bottom = reinterpret_cast<uintptr_t>(base);
   uintptr_t top = bottom + size;
   if (size > kStackReserve) limit = std::max(limit, bottom + kStackReserve);
-  uintptr_t here = std::min(top, base::Stack::GetCurrentStackPosition());
+  uintptr_t here = std::min(top, GetCurrentStackPosition());
   return std::max(limit, here - std::min<uintptr_t>(here - bottom, host / kHostStackShare));
 }
 }  // namespace
